@@ -48,6 +48,7 @@ export interface Gomma {
   speed: Speed | null;
   posizione: Posizione | null;
   season: Season;
+  modello: string | null;
   vendita: boolean | null;
   noleggio: string | null;
   edificio: Edificio;

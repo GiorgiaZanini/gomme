@@ -29,3 +29,11 @@ th {
 tbody tr:nth-child(even) {
   background: var(--colore-riga-alternata);
 }
+
+tbody tr {
+  cursor: pointer;
+}
+
+tr.selezionata td {
+  background: #cfe2f3;
+}

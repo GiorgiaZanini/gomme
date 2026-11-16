@@ -60,6 +60,11 @@ public class GommeController {
         return ResponseEntity.ok(gommeService.findBySeason(season));
     }
 
+    @GetMapping("/modello/{modello}")
+    public ResponseEntity<List<Gomme>> findByModello(@PathVariable String modello) {
+        return ResponseEntity.ok(gommeService.findByModello(modello));
+    }
+
     @PostMapping
     public ResponseEntity<Gomme> create(@Valid @RequestBody AddGommeDTO gommaDto) {
         Gomme response = gommeService.create(gommaDto);

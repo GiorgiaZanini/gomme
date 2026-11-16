@@ -1,4 +1,4 @@
-sudo apt install python3.12-venv
+sudo apt install python3-venv
 rm -rf .venv
 python3 -m venv .venv
 source .venv/bin/activate

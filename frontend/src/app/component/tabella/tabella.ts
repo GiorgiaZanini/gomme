@@ -1,4 +1,4 @@
-import {Component, computed, input} from '@angular/core';
+import {Component, computed, input, output, signal} from '@angular/core';
 import {Gomma} from '../../models/gomma';
 import {AREE, EDIFICI, STAGIONI} from '../../models/etichette';
 
@@ -18,4 +18,16 @@ export class Tabella {
   gommeOrdinate = computed(() =>
     [...this.gomme()].sort((a, b) => a.targa.localeCompare(b.targa))
   );
+
+  selezionata = signal<Gomma | null>(null);
+  selezione = output<Gomma | null>();
+
+  seleziona(g: Gomma) {
+    if (this.selezionata()?.id === g.id) {
+      this.selezionata.set(null);
+    } else {
+      this.selezionata.set(g);
+    }
+    this.selezione.emit(this.selezionata());
+  }
 }

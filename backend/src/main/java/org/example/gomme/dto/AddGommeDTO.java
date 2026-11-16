@@ -42,6 +42,9 @@ public final class AddGommeDTO {
     @NotNull
     private Season season;
 
+    @JsonProperty("modello")
+    private String modello;
+
     @JsonProperty("vendita")
     private Boolean vendita;
 

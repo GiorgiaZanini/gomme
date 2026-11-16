@@ -11,6 +11,7 @@
       <th>Velocità</th>
       <th>Posizione</th>
       <th>Stagione</th>
+      <th>Modello Auto</th>
       <th>Vendita</th>
       <th>Noleggio</th>
       <th>Edificio</th>
@@ -21,7 +22,7 @@
     </thead>
     <tbody>
       @for (g of gommeOrdinate(); track g.id) {
-        <tr>
+        <tr (click)="seleziona(g)" [class.selezionata]="selezionata()?.id === g.id">
           <td>{{ g.targa }}</td>
           <td>{{ g.cliente }}</td>
           <td>{{ g.misura }}</td>
@@ -29,6 +30,7 @@
           <td>{{ g.speed }}</td>
           <td>{{ g.posizione }}</td>
           <td>{{ stagioni[g.season] }}</td>
+          <td>{{ g.modello }}</td>
           <td>{{ g.vendita === null ? '' : (g.vendita ? 'Sì' : 'No') }}</td>
           <td>{{ g.noleggio }}</td>
           <td>{{ edifici[g.edificio] }}</td>

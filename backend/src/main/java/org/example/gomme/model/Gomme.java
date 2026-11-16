@@ -43,6 +43,9 @@ public class Gomme {
     @Enumerated(EnumType.STRING)
     private Season season;
 
+    @Column(name = "modello")
+    private String modello;
+
     @Column(name = "vendita")
     private Boolean vendita;
 

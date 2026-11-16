@@ -21,6 +21,8 @@ public interface GommeRepository extends JpaRepository<Gomme, Long> {
 
     List<Gomme> findByMisuraAndSpeed(String misura, Speed speed);
 
+    List<Gomme> findByModello(String modello);
+
     List<Gomme> findByNoleggio(String noleggio);
 
     List<Gomme> findBySeason(Season season);

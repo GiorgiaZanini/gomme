@@ -20,6 +20,7 @@ public class GommeMapper {
         gomme.setPosizione(gommeDTO.getPosizione());
         gomme.setSpeed(gommeDTO.getSpeed());
         gomme.setSeason(gommeDTO.getSeason());
+        gomme.setModello(gommeDTO.getModello());
         gomme.setVendita(gommeDTO.getVendita());
         gomme.setNoleggio(gommeDTO.getNoleggio());
         gomme.setEdificio(gommeDTO.getEdificio());
