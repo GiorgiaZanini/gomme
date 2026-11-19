@@ -12,11 +12,11 @@
 </dialog>
 
 <!-- tabella -->
-<app-tabella [gomme]="gomme()" />
+<app-tabella [gomme]="gomme()" (selezione)="selezionata.set($event)" />
 
 <div class="barra barra-destra">
-  <button>MODIFICA</button>
-  <button (click)="onDelete.showModal()">CANCELLA</button>
+  <button [disabled]="selezionata() === null">MODIFICA</button>
+  <button [disabled]="selezionata() === null" (click)="onDelete.showModal()">CANCELLA</button>
 </div>
 
 <dialog #onDelete>
