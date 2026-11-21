@@ -5,10 +5,10 @@ import org.example.gomme.mapper.GommeMapper;
 import org.example.gomme.model.Gomme;
 import org.example.gomme.model.Season;
 import org.example.gomme.repository.GommeRepository;
-import org.example.gomme.service.exception.TargaEsistente;
+import org.example.gomme.service.exception.ErroreGomma;
+import org.example.gomme.service.exception.Errori;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -55,12 +55,32 @@ public class GommeService {
             for (Gomme g : gommaCheck) {
                 if (g.getPosizione() == null || gomma.getPosizione() == null || g.getPosizione() == gomma.getPosizione()) {
                     if (g.getEdificio().equals(gomma.getEdificio()) && g.getArea().equals(gomma.getArea()) && g.getFila() == gomma.getFila()) {
-                        throw new TargaEsistente("Targa già presente in deposito");
+                        throw new ErroreGomma(Errori.TargaPresente.getMessaggio());
                     }
                 }
             }
         }
         return gommeRepository.save(gomma);
+    }
+
+    public Gomme update(Gomme gomma) {
+        if (!gommeRepository.existsById(gomma.getId())) {
+            throw new ErroreGomma(Errori.GommaNonTrovata.getMessaggio());
+        }
+        return gommeRepository.save(gomma);
+    }
+
+    public Gomme invertiStagione(long id) {
+        Gomme gomma = gommeRepository.findById(id).orElseThrow(() -> new ErroreGomma(Errori.GommaNonTrovata.getMessaggio()));
+        if (gomma.getSeason() != Season.ALL_SEASONS) {
+            if (gomma.getSeason() == Season.SUMMER) {
+                gomma.setSeason(Season.WINTER);
+                return gommeRepository.save(gomma);
+            }
+            gomma.setSeason(Season.SUMMER);
+            return gommeRepository.save(gomma);
+        }
+        return gomma;
     }
 
     public void delete(Gomme gomma) {
