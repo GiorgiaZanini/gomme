@@ -24,6 +24,16 @@ th {
   top: 0;
   background: var(--colore-principale);
   color: white;
+  white-space: nowrap;
+  user-select: none;
+}
+
+th.ordinabile {
+  cursor: pointer;
+}
+
+th.ordinabile:hover {
+  background: #2a5f91;
 }
 
 tbody tr:nth-child(even) {
@@ -36,4 +46,20 @@ tbody tr {
 
 tr.selezionata td {
   background: #cfe2f3;
+}
+
+/* intestazione: nome a sinistra, indicatore di ordinamento a destra */
+.intestazione {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+/* indicatore di ordinamento (↑ / ↓) */
+.verso {
+  display: inline-block;
+  width: 1em;
+  text-align: right;
+  font-size: 0.85em;
 }

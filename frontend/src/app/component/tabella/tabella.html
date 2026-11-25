@@ -4,20 +4,18 @@
   <table>
     <thead>
     <tr>
-      <th>Targa</th>
-      <th>Cliente</th>
-      <th>Misura</th>
-      <th>Carico</th>
-      <th>Velocità</th>
-      <th>Posizione</th>
-      <th>Stagione</th>
-      <th>Modello Auto</th>
-      <th>Vendita</th>
-      <th>Noleggio</th>
-      <th>Edificio</th>
-      <th>Area</th>
-      <th>Fila</th>
-      <th>Quantità</th>
+      @for (c of colonne; track c.chiave) {
+        <th (click)="cambiaOrdinamento(c)" [class.ordinabile]="c.ordinabile !== false">
+          <div class="intestazione">
+            <span>{{ c.titolo }}</span>
+            <span class="verso">
+              @if (ordinamento().chiave === c.chiave) {
+                {{ ordinamento().verso === 'asc' ? '↑' : '↓' }}
+              }
+            </span>
+          </div>
+        </th>
+      }
     </tr>
     </thead>
     <tbody>

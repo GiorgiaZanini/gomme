@@ -16,4 +16,8 @@ export class GommeService {
   findByTarga(targa: string): Observable<Gomma[]> {
     return this.http.get<Gomma[]>(`${this.url}/targa/${targa}`);
   }
+
+  invertiStagione(id: number): Observable<Gomma> {
+    return this.http.put<Gomma>(`${this.url}/${id}/inverti`, null);
+  }
 }

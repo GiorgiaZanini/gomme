@@ -4,7 +4,6 @@
 <!-- ricerca -->
 <div class="barra">
   <button (click)="filtri.showModal()">FILTRI DI RICERCA</button>
-  <button>ORDINA PER</button>
 </div>
 
 <dialog #filtri>
@@ -15,6 +14,8 @@
 <app-tabella [gomme]="gomme()" (selezione)="selezionata.set($event)" />
 
 <div class="barra barra-destra">
+  <button [disabled]="selezionata() === null || selezionata()?.season === 'ALL_SEASONS'"
+          (click)="invertiStagione()">INVERTI STAGIONE</button>
   <button [disabled]="selezionata() === null">MODIFICA</button>
   <button [disabled]="selezionata() === null" (click)="onDelete.showModal()">CANCELLA</button>
 </div>

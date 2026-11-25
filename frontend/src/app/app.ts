@@ -19,4 +19,15 @@ export class App implements OnInit {
   ngOnInit() {
     this.gommeService.findAll().subscribe(risultato => this.gomme.set(risultato));
   }
+
+  invertiStagione() {
+    const g = this.selezionata();
+    if (g === null) {
+      return;
+    }
+    this.gommeService.invertiStagione(g.id).subscribe(aggiornata => {
+      this.gomme.update(lista => lista.map(x => x.id === aggiornata.id ? aggiornata : x));
+      this.selezionata.set(aggiornata);
+    });
+  }
 }

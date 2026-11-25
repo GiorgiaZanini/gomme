@@ -1,6 +1,7 @@
 package org.example.gomme.controller;
 
 import jakarta.validation.Valid;
+import lombok.extern.log4j.Log4j2;
 import org.example.gomme.dto.AddGommeDTO;
 import org.example.gomme.model.Gomme;
 import org.example.gomme.model.Season;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Log4j2
 @CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/gomme")
@@ -68,10 +70,15 @@ public class GommeController {
     @PostMapping
     public ResponseEntity<Gomme> create(@Valid @RequestBody AddGommeDTO gommaDto) {
         Gomme response = gommeService.create(gommaDto);
-        if (response == null) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
-        }
+        log.info(response);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @PutMapping("/{id}/inverti")
+    public ResponseEntity<Gomme> inverti(@PathVariable long id) {
+        Gomme response = gommeService.invertiStagione(id);
+        log.info(response);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
 }

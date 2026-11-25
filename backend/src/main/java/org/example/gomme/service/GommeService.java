@@ -50,16 +50,21 @@ public class GommeService {
 
     public Gomme create(AddGommeDTO gommaDTO) {
         Gomme gomma = GommeMapper.toEntity(gommaDTO);
+
+        // controlla se ci sono doppioni
         List<Gomme> gommaCheck = gommeRepository.findByTarga(gomma.getTarga());
         if (!gommaCheck.isEmpty()) {
             for (Gomme g : gommaCheck) {
+                // ANTERIORE/POSTERIORE
                 if (g.getPosizione() == null || gomma.getPosizione() == null || g.getPosizione() == gomma.getPosizione()) {
+                    // controlla posizione nel magazzino
                     if (g.getEdificio().equals(gomma.getEdificio()) && g.getArea().equals(gomma.getArea()) && g.getFila() == gomma.getFila()) {
                         throw new ErroreGomma(Errori.TargaPresente.getMessaggio());
                     }
                 }
             }
         }
+
         return gommeRepository.save(gomma);
     }
 
