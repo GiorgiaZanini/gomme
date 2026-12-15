@@ -39,13 +39,6 @@ public class GommeController {
         return ResponseEntity.ok(gommeService.findByCliente(cliente));
     }
 
-    /*
-    @GetMapping("/misura")
-    public ResponseEntity<List<Gomme>> findByMisura(@RequestParam(name = "misura") String misura) {
-        return ResponseEntity.ok(gommeService.findByMisura(misura));
-    }
-    */
-
     @GetMapping("/misura/{misura}")
     public ResponseEntity<List<Gomme>> findByMisura(@PathVariable String misura) {
         String misuraVera = misura.replace("-", "/");
@@ -77,6 +70,13 @@ public class GommeController {
     @PutMapping("/{id}/inverti")
     public ResponseEntity<Gomme> inverti(@PathVariable long id) {
         Gomme response = gommeService.invertiStagione(id);
+        log.info(response);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Gomme> update(@PathVariable long id, @Valid @RequestBody AddGommeDTO gommaDto) {
+        Gomme response = gommeService.update(id, gommaDto);
         log.info(response);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }

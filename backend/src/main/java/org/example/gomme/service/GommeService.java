@@ -50,11 +50,28 @@ public class GommeService {
 
     public Gomme create(AddGommeDTO gommaDTO) {
         Gomme gomma = GommeMapper.toEntity(gommaDTO);
+        controllaDuplicati(gomma);
+        return gommeRepository.save(gomma);
+    }
 
+    public Gomme update(long id, AddGommeDTO gommaDTO) {
+        if (!gommeRepository.existsById(id)) {
+            throw new ErroreGomma(Errori.GommaNonTrovata.getMessaggio());
+        }
+        Gomme gomma = GommeMapper.toEntity(id, gommaDTO);
+        controllaDuplicati(gomma);
+        return gommeRepository.save(gomma);
+    }
+
+    private void controllaDuplicati(Gomme gomma) {
         // controlla se ci sono doppioni
         List<Gomme> gommaCheck = gommeRepository.findByTarga(gomma.getTarga());
         if (!gommaCheck.isEmpty()) {
             for (Gomme g : gommaCheck) {
+                // per l'update, salta la gomma che stà modificando
+                if (g.getId() == gomma.getId()) {
+                    continue;
+                }
                 // ANTERIORE/POSTERIORE
                 if (g.getPosizione() == null || gomma.getPosizione() == null || g.getPosizione() == gomma.getPosizione()) {
                     // controlla posizione nel magazzino
@@ -64,15 +81,6 @@ public class GommeService {
                 }
             }
         }
-
-        return gommeRepository.save(gomma);
-    }
-
-    public Gomme update(Gomme gomma) {
-        if (!gommeRepository.existsById(gomma.getId())) {
-            throw new ErroreGomma(Errori.GommaNonTrovata.getMessaggio());
-        }
-        return gommeRepository.save(gomma);
     }
 
     public Gomme invertiStagione(long id) {

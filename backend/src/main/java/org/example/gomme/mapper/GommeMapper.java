@@ -11,6 +11,12 @@ public class GommeMapper {
             "\\s*(\\d+/\\d+)\\s*R\\s*(\\d+)\\s+(\\d+)\\s*(A[1-8]|[B-HJ-NP-WYZ])\\s*",
             Pattern.CASE_INSENSITIVE);
 
+    public static Gomme toEntity(long id, AddGommeDTO gommeDTO) {
+        Gomme gomme = toEntity(gommeDTO);
+        gomme.setId(id);
+        return gomme;
+    }
+
     public static Gomme toEntity(AddGommeDTO gommeDTO) {
         Gomme gomme = new Gomme();
         gomme.setTarga(gommeDTO.getTarga());
